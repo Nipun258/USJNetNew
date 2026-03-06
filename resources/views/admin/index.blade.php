@@ -12,192 +12,65 @@
 <br>
 <section class="content">
     <div class="container-fluid">
-        <!-- <div class="alert alert-danger" id="success-danger">
-          <button type="button" class="close text-white" data-dismiss="alert">x</button>
-          <strong>Notice!&nbsp;&nbsp;</strong>
-          USJNet Services Tempory unavailable.in case department head functionality may have some dealy.
-       </div> -->
         <div class="row">
+            @php
+            $iconMap = [
+            'My Profile' => 'fas fa-id-card',
+            'My Salary' => 'fas fa-envelope-open-text',
+            'E-Resources' => 'fas fa-book-reader',
+            'Downloads' => 'fas fa-cloud-download-alt',
+            'HRMS' => 'fas fa-chalkboard-teacher',
+            'Vehicle Pass Admin' => 'fas fa-clipboard-check',
+            'Research Allowance' => 'fas fa-hand-holding-usd',
+            'USJNet Admin' => 'fas fa-user-shield',
+            'Add Email to Database' => 'fas fa-shield-alt',
+            'FGS MIS' => 'fas fa-desktop',
+            'SIMS' => 'fas fa-th-large',
+            'Welfare' => 'far fa-compass',
+            ];
+            @endphp
 
+            @forelse ($applications as $app)
             <div class="col-lg-3 col-6 mb-4">
-                <a href="" class="text-decoration-none">
+                {{-- Construct the OAuth authorization URL for this specific client --}}
+                @php
+                $ssoBaseUrl = rtrim(config('sso.base_url') ?? env('SSO_BASE_URL', 'http://localhost:8000'), '/');
+
+                // The callback URL where the SSO should redirect back to the client app
+                $redirectUri = rtrim($app['app_portal_url'], '/') . '/auth/callback';
+
+                $oauthUrl = $ssoBaseUrl . '/oauth/authorize?' . http_build_query([
+                'client_id' => $app['id'],
+                'redirect_uri' => $redirectUri,
+                'response_type' => 'code',
+                'scope' => '',
+                'prompt' => 'none',
+                ]);
+
+                $appName = $app['name'] ?? 'Application';
+                $mappedIcon = $iconMap[$appName] ?? $app['app_icon'] ?? 'fas fa-cube';
+                @endphp
+
+                <a href="{{ $oauthUrl }}" class="text-decoration-none" target="_blank">
                     <div class="card h-100 shadow-sm text-center border">
                         <div class="card-body py-4">
                             @auth
-                            <i class="fas fa-id-card text-{{ auth()->user()->sidebar_color }}" style="font-size: 3.5rem;"></i>
+                            <i class="{{ $mappedIcon }} text-{{ auth()->user()->sidebar_color }}" style="font-size: 3.5rem;"></i>
                             @else
-                            <i class="fas fa-id-card text-primary" style="font-size: 3.5rem;"></i>
+                            <i class="{{ $mappedIcon }} text-primary" style="font-size: 3.5rem;"></i>
                             @endauth
-                            <h6 class="mt-3 font-weight-bold text-dark">My Profile</h6>
+                            <h6 class="mt-3 font-weight-bold text-dark">{{ $appName }}</h6>
                         </div>
                     </div>
                 </a>
             </div>
-
-            <div class="col-lg-3 col-6 mb-4">
-                <a href="" class="text-decoration-none">
-                    <div class="card h-100 shadow-sm text-center border">
-                        <div class="card-body py-4">
-                            @auth
-                            <i class="fas fa-envelope-open-text text-{{ auth()->user()->sidebar_color }}" style="font-size: 3.5rem;"></i>
-                            @else
-                            <i class="fas fa-envelope-open-text text-primary" style="font-size: 3.5rem;"></i>
-                            @endauth
-                            <h6 class="mt-3 font-weight-bold text-dark">My Salary</h6>
-                        </div>
-                    </div>
-                </a>
+            @empty
+            <div class="col-12">
+                <div class="alert alert-info">
+                    No applications available at the moment.
+                </div>
             </div>
-
-            <div class="col-lg-3 col-6 mb-4">
-                <a href="" class="text-decoration-none">
-                    <div class="card h-100 shadow-sm text-center border">
-                        <div class="card-body py-4">
-                            @auth
-                            <i class="fas fa-book-reader text-{{ auth()->user()->sidebar_color }}" style="font-size: 3.5rem;"></i>
-                            @else
-                            <i class="fas fa-book-reader text-primary" style="font-size: 3.5rem;"></i>
-                            @endauth
-                            <h6 class="mt-3 font-weight-bold text-dark">E-Resources</h6>
-                        </div>
-                    </div>
-                </a>
-            </div>
-
-            <div class="col-lg-3 col-6 mb-4">
-                <a href="" class="text-decoration-none">
-                    <div class="card h-100 shadow-sm text-center border">
-                        <div class="card-body py-4">
-                            @auth
-                            <i class="fas fa-cloud-download-alt text-{{ auth()->user()->sidebar_color }}" style="font-size: 3.5rem;"></i>
-                            @else
-                            <i class="fas fa-cloud-download-alt text-primary" style="font-size: 3.5rem;"></i>
-                            @endauth
-                            <h6 class="mt-3 font-weight-bold text-dark">Downloads</h6>
-                        </div>
-                    </div>
-                </a>
-            </div>
-
-            <div class="col-lg-3 col-6 mb-4">
-                <a href="" class="text-decoration-none">
-                    <div class="card h-100 shadow-sm text-center border">
-                        <div class="card-body py-4">
-                            @auth
-                            <i class="fas fa-chalkboard-teacher text-{{ auth()->user()->sidebar_color }}" style="font-size: 3.5rem;"></i>
-                            @else
-                            <i class="fas fa-chalkboard-teacher text-primary" style="font-size: 3.5rem;"></i>
-                            @endauth
-                            <h6 class="mt-3 font-weight-bold text-dark">HRMS</h6>
-                        </div>
-                    </div>
-                </a>
-            </div>
-
-            <div class="col-lg-3 col-6 mb-4">
-                <a href="http://localhost:8002/login/sso" class="text-decoration-none" target="_blank">
-                    <div class="card h-100 shadow-sm text-center border">
-                        <div class="card-body py-4">
-                            @auth
-                            <i class="fas fa-clipboard-check text-{{ auth()->user()->sidebar_color }}" style="font-size: 3.5rem;"></i>
-                            @else
-                            <i class="fas fa-clipboard-check text-primary" style="font-size: 3.5rem;"></i>
-                            @endauth
-                            <h6 class="mt-3 font-weight-bold text-dark">Vehicle Pass Admin</h6>
-                        </div>
-                    </div>
-                </a>
-            </div>
-
-            <div class="col-lg-3 col-6 mb-4">
-                <a href="" class="text-decoration-none">
-                    <div class="card h-100 shadow-sm text-center border">
-                        <div class="card-body py-4">
-                            @auth
-                            <i class="fas fa-hand-holding-usd text-{{ auth()->user()->sidebar_color }}" style="font-size: 3.5rem;"></i>
-                            @else
-                            <i class="fas fa-hand-holding-usd text-primary" style="font-size: 3.5rem;"></i>
-                            @endauth
-                            <h6 class="mt-3 font-weight-bold text-dark">Research Allowance</h6>
-                        </div>
-                    </div>
-                </a>
-            </div>
-
-            <div class="col-lg-3 col-6 mb-4">
-                <a href="" class="text-decoration-none">
-                    <div class="card h-100 shadow-sm text-center border">
-                        <div class="card-body py-4">
-                            @auth
-                            <i class="fas fa-user-shield text-{{ auth()->user()->sidebar_color }}" style="font-size: 3.5rem;"></i>
-                            @else
-                            <i class="fas fa-user-shield text-primary" style="font-size: 3.5rem;"></i>
-                            @endauth
-                            <h6 class="mt-3 font-weight-bold text-dark">USJNet Admin</h6>
-                        </div>
-                    </div>
-                </a>
-            </div>
-
-            <div class="col-lg-3 col-6 mb-4">
-                <a href="" class="text-decoration-none">
-                    <div class="card h-100 shadow-sm text-center border">
-                        <div class="card-body py-4">
-                            @auth
-                            <i class="fas fa-shield-alt text-{{ auth()->user()->sidebar_color }}" style="font-size: 3.5rem;"></i>
-                            @else
-                            <i class="fas fa-shield-alt text-primary" style="font-size: 3.5rem;"></i>
-                            @endauth
-                            <h6 class="mt-3 font-weight-bold text-dark">Add Email to Database</h6>
-                        </div>
-                    </div>
-                </a>
-            </div>
-
-            <div class="col-lg-3 col-6 mb-4">
-                <a href="" class="text-decoration-none">
-                    <div class="card h-100 shadow-sm text-center border">
-                        <div class="card-body py-4">
-                            @auth
-                            <i class="fas fa-desktop text-{{ auth()->user()->sidebar_color }}" style="font-size: 3.5rem;"></i>
-                            @else
-                            <i class="fas fa-desktop text-primary" style="font-size: 3.5rem;"></i>
-                            @endauth
-                            <h6 class="mt-3 font-weight-bold text-dark">FGS MIS</h6>
-                        </div>
-                    </div>
-                </a>
-            </div>
-
-            <div class="col-lg-3 col-6 mb-4">
-                <a href="" class="text-decoration-none">
-                    <div class="card h-100 shadow-sm text-center border">
-                        <div class="card-body py-4">
-                            @auth
-                            <i class="fas fa-th-large text-{{ auth()->user()->sidebar_color }}" style="font-size: 3.5rem;"></i>
-                            @else
-                            <i class="fas fa-th-large text-primary" style="font-size: 3.5rem;"></i>
-                            @endauth
-                            <h6 class="mt-3 font-weight-bold text-dark">SIMS</h6>
-                        </div>
-                    </div>
-                </a>
-            </div>
-
-            <div class="col-lg-3 col-6 mb-4">
-                <a href="" class="text-decoration-none">
-                    <div class="card h-100 shadow-sm text-center border">
-                        <div class="card-body py-4">
-                            @auth
-                            <i class="far fa-compass text-{{ auth()->user()->sidebar_color }}" style="font-size: 3.5rem;"></i>
-                            @else
-                            <i class="far fa-compass text-primary" style="font-size: 3.5rem;"></i>
-                            @endauth
-                            <h6 class="mt-3 font-weight-bold text-dark">Welfare</h6>
-                        </div>
-                    </div>
-                </a>
-            </div>
+            @endforelse
 
         </div>
         <!-- /.row -->
