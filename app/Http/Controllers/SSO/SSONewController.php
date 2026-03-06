@@ -88,4 +88,17 @@ class SSONewController extends Controller
 
         }
     }
+
+     public function userAvailerbility(Request $request)
+    {
+        $access_token = $request->session()->get('access_token');
+        $response = Http::withHeaders([
+            "Accept" => "application/json",
+            "Authorization" => "Bearer " . $access_token
+        ])->get("http://localhost:8000/api/availability");
+
+        // if ($response["message"] === "Unauthenticated.") {
+        //     echo "ok";
+        // }
+    }
 }

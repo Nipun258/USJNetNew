@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/login/sso', [SSONewController::class, 'loginSso'])->name('auth.login.sso');
 Route::get('/auth/callback', [SSONewController::class, 'authCallback'])->name('auth.callback');
 Route::get("/connect/sso", [SSONewController::class, 'connectUser'])->name("connect.sso");
-//Route::get("/availability/sso", [SSOController::class, 'userAvailerbility']);
+Route::get("/availability/sso", [SSONewController::class, 'userAvailerbility']);
 
 Route::get('/', function () {
     return view('welcome');
