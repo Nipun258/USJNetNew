@@ -3,15 +3,15 @@
 {{-- <meta http-equiv="refresh" content="30" /> --}}
 <!-- Content Header (Page header) -->
 
-    <!-- /.content-header -->
+<!-- /.content-header -->
 
-    <!-- Main content -->
-    <style>
+<!-- Main content -->
+<style>
 
-    </style>
-    <br>
-    <section class="content">
-      <div class="container-fluid">
+</style>
+<br>
+<section class="content">
+    <div class="container-fluid">
         <!-- <div class="alert alert-danger" id="success-danger">
           <button type="button" class="close text-white" data-dismiss="alert">x</button>
           <strong>Notice!&nbsp;&nbsp;</strong>
@@ -19,172 +19,189 @@
        </div> -->
         <div class="row">
 
-            <div class="col-lg-3 col-6">
-                <!-- small box -->
-                @auth
-                <div class="small-box bg-{{ auth()->user()->sidebar_color }}">
-                @endauth
-                  <div class="inner">
-                    <h3></h3>
-
-                    <p>Sample Card</p>
-                  </div>
-                  <div class="icon bg-white">
-                    <i class="ion ion-ios-people"></i>
-                  </div>
-                  <a href="" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
-                </div>
+            <div class="col-lg-3 col-6 mb-4">
+                <a href="" class="text-decoration-none">
+                    <div class="card h-100 shadow-sm text-center border">
+                        <div class="card-body py-4">
+                            @auth
+                            <i class="fas fa-id-card text-{{ auth()->user()->sidebar_color }}" style="font-size: 3.5rem;"></i>
+                            @else
+                            <i class="fas fa-id-card text-primary" style="font-size: 3.5rem;"></i>
+                            @endauth
+                            <h6 class="mt-3 font-weight-bold text-dark">My Profile</h6>
+                        </div>
+                    </div>
+                </a>
             </div>
 
-          <div class="col-lg-3 col-6">
-            <!-- small box -->
-            @auth
-            <div class="small-box bg-{{ auth()->user()->sidebar_color }}">
-            @endauth
-              <div class="inner">
-                <h3></h3>
-
-                <p>Sample Card</p>
-              </div>
-              <div class="icon bg-white">
-                <i class="ion ion-checkmark-round"></i>
-              </div>
-              <a href="" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+            <div class="col-lg-3 col-6 mb-4">
+                <a href="" class="text-decoration-none">
+                    <div class="card h-100 shadow-sm text-center border">
+                        <div class="card-body py-4">
+                            @auth
+                            <i class="fas fa-envelope-open-text text-{{ auth()->user()->sidebar_color }}" style="font-size: 3.5rem;"></i>
+                            @else
+                            <i class="fas fa-envelope-open-text text-primary" style="font-size: 3.5rem;"></i>
+                            @endauth
+                            <h6 class="mt-3 font-weight-bold text-dark">My Salary</h6>
+                        </div>
+                    </div>
+                </a>
             </div>
-          </div>
 
-          <!-- ./col -->
-          <div class="col-lg-3 col-6">
-            <!-- small box -->
-            @auth
-            <div class="small-box bg-{{ auth()->user()->sidebar_color }}">
-            @endauth
-              <div class="inner">
-                <h3></h3>
-
-                <p>Sample Card</p>
-              </div>
-              <div class="icon bg-white">
-                <i class="ion ion-clipboard"></i>
-              </div>
-              <a href="" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+            <div class="col-lg-3 col-6 mb-4">
+                <a href="" class="text-decoration-none">
+                    <div class="card h-100 shadow-sm text-center border">
+                        <div class="card-body py-4">
+                            @auth
+                            <i class="fas fa-book-reader text-{{ auth()->user()->sidebar_color }}" style="font-size: 3.5rem;"></i>
+                            @else
+                            <i class="fas fa-book-reader text-primary" style="font-size: 3.5rem;"></i>
+                            @endauth
+                            <h6 class="mt-3 font-weight-bold text-dark">E-Resources</h6>
+                        </div>
+                    </div>
+                </a>
             </div>
-          </div>
 
-          <div class="col-lg-3 col-6">
-            <!-- small box -->
-            @auth
-            <div class="small-box bg-{{ auth()->user()->sidebar_color }}">
-            @endauth
-              <div class="inner">
-                <h3></h3>
-
-                <p>Sample Card</p>
-              </div>
-              <div class="icon bg-white">
-                <i class="ion ion-compose"></i>
-              </div>
-              <a href="" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+            <div class="col-lg-3 col-6 mb-4">
+                <a href="" class="text-decoration-none">
+                    <div class="card h-100 shadow-sm text-center border">
+                        <div class="card-body py-4">
+                            @auth
+                            <i class="fas fa-cloud-download-alt text-{{ auth()->user()->sidebar_color }}" style="font-size: 3.5rem;"></i>
+                            @else
+                            <i class="fas fa-cloud-download-alt text-primary" style="font-size: 3.5rem;"></i>
+                            @endauth
+                            <h6 class="mt-3 font-weight-bold text-dark">Downloads</h6>
+                        </div>
+                    </div>
+                </a>
             </div>
-          </div>
 
+            <div class="col-lg-3 col-6 mb-4">
+                <a href="" class="text-decoration-none">
+                    <div class="card h-100 shadow-sm text-center border">
+                        <div class="card-body py-4">
+                            @auth
+                            <i class="fas fa-chalkboard-teacher text-{{ auth()->user()->sidebar_color }}" style="font-size: 3.5rem;"></i>
+                            @else
+                            <i class="fas fa-chalkboard-teacher text-primary" style="font-size: 3.5rem;"></i>
+                            @endauth
+                            <h6 class="mt-3 font-weight-bold text-dark">HRMS</h6>
+                        </div>
+                    </div>
+                </a>
+            </div>
 
+            <div class="col-lg-3 col-6 mb-4">
+                <a href="http://localhost:8002/login/sso" class="text-decoration-none" target="_blank">
+                    <div class="card h-100 shadow-sm text-center border">
+                        <div class="card-body py-4">
+                            @auth
+                            <i class="fas fa-clipboard-check text-{{ auth()->user()->sidebar_color }}" style="font-size: 3.5rem;"></i>
+                            @else
+                            <i class="fas fa-clipboard-check text-primary" style="font-size: 3.5rem;"></i>
+                            @endauth
+                            <h6 class="mt-3 font-weight-bold text-dark">Vehicle Pass Admin</h6>
+                        </div>
+                    </div>
+                </a>
+            </div>
 
-          <!-- ./col -->
+            <div class="col-lg-3 col-6 mb-4">
+                <a href="" class="text-decoration-none">
+                    <div class="card h-100 shadow-sm text-center border">
+                        <div class="card-body py-4">
+                            @auth
+                            <i class="fas fa-hand-holding-usd text-{{ auth()->user()->sidebar_color }}" style="font-size: 3.5rem;"></i>
+                            @else
+                            <i class="fas fa-hand-holding-usd text-primary" style="font-size: 3.5rem;"></i>
+                            @endauth
+                            <h6 class="mt-3 font-weight-bold text-dark">Research Allowance</h6>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-lg-3 col-6 mb-4">
+                <a href="" class="text-decoration-none">
+                    <div class="card h-100 shadow-sm text-center border">
+                        <div class="card-body py-4">
+                            @auth
+                            <i class="fas fa-user-shield text-{{ auth()->user()->sidebar_color }}" style="font-size: 3.5rem;"></i>
+                            @else
+                            <i class="fas fa-user-shield text-primary" style="font-size: 3.5rem;"></i>
+                            @endauth
+                            <h6 class="mt-3 font-weight-bold text-dark">USJNet Admin</h6>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-lg-3 col-6 mb-4">
+                <a href="" class="text-decoration-none">
+                    <div class="card h-100 shadow-sm text-center border">
+                        <div class="card-body py-4">
+                            @auth
+                            <i class="fas fa-shield-alt text-{{ auth()->user()->sidebar_color }}" style="font-size: 3.5rem;"></i>
+                            @else
+                            <i class="fas fa-shield-alt text-primary" style="font-size: 3.5rem;"></i>
+                            @endauth
+                            <h6 class="mt-3 font-weight-bold text-dark">Add Email to Database</h6>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-lg-3 col-6 mb-4">
+                <a href="" class="text-decoration-none">
+                    <div class="card h-100 shadow-sm text-center border">
+                        <div class="card-body py-4">
+                            @auth
+                            <i class="fas fa-desktop text-{{ auth()->user()->sidebar_color }}" style="font-size: 3.5rem;"></i>
+                            @else
+                            <i class="fas fa-desktop text-primary" style="font-size: 3.5rem;"></i>
+                            @endauth
+                            <h6 class="mt-3 font-weight-bold text-dark">FGS MIS</h6>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-lg-3 col-6 mb-4">
+                <a href="" class="text-decoration-none">
+                    <div class="card h-100 shadow-sm text-center border">
+                        <div class="card-body py-4">
+                            @auth
+                            <i class="fas fa-th-large text-{{ auth()->user()->sidebar_color }}" style="font-size: 3.5rem;"></i>
+                            @else
+                            <i class="fas fa-th-large text-primary" style="font-size: 3.5rem;"></i>
+                            @endauth
+                            <h6 class="mt-3 font-weight-bold text-dark">SIMS</h6>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-lg-3 col-6 mb-4">
+                <a href="" class="text-decoration-none">
+                    <div class="card h-100 shadow-sm text-center border">
+                        <div class="card-body py-4">
+                            @auth
+                            <i class="far fa-compass text-{{ auth()->user()->sidebar_color }}" style="font-size: 3.5rem;"></i>
+                            @else
+                            <i class="far fa-compass text-primary" style="font-size: 3.5rem;"></i>
+                            @endauth
+                            <h6 class="mt-3 font-weight-bold text-dark">Welfare</h6>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
         </div>
         <!-- /.row -->
-        <div class="row">
-
-            <div class="col-lg-3 col-6">
-                <!-- small box -->
-                @auth
-                <div class="small-box bg-{{ auth()->user()->sidebar_color }}">
-                @endauth
-                  <div class="inner">
-                    <h3></h3>
-
-                    <p>Sample Card</p>
-                  </div>
-                  <div class="icon bg-white">
-                    <i class="ion ion-arrow-graph-up-right"></i>
-                  </div>
-                  <a href="" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
-                </div>
-              </div>
-              <!-- ./col -->
-              <div class="col-lg-3 col-6">
-                <!-- small box -->
-                @auth
-                <div class="small-box bg-{{ auth()->user()->sidebar_color }}">
-                @endauth
-                  <div class="inner">
-                    <h3></h3>
-
-                    <p>Sample Card</p>
-                  </div>
-                  <div class="icon bg-white">
-                    <i class="ion ion-load-a"></i>
-                  </div>
-                  <a href="" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
-                </div>
-              </div>
-            <!-- ./col -->
-            <div class="col-lg-3 col-6">
-                <!-- small box -->
-                @auth
-                <div class="small-box bg-{{ auth()->user()->sidebar_color }}">
-                @endauth
-                  <div class="inner">
-                    <h3></h3>
-
-                    <p>Sample Card</p>
-                  </div>
-                  <div class="icon bg-white">
-                    <i class="ion ion-trophy"></i>
-                  </div>
-                  <a href="" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
-                </div>
-              </div>
-            <div class="col-lg-3 col-6">
-              <!-- small box -->
-                @auth
-                <div class="small-box bg-{{ auth()->user()->sidebar_color }}">
-                @endauth
-                <div class="inner">
-                  <h3></h3>
-
-                  <p>Sample Card</p>
-                </div>
-                <div class="icon bg-white">
-                  <i class="ion ion-trash-b"></i>
-                </div>
-                <a href="" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
-              </div>
-            </div>
-            <!-- ./col -->
-            {{-- <div class="col-lg-3 col-6">
-              <!-- small box -->
-              <div class="small-box bg-primary">
-                <div class="inner">
-                  <h3></h3>
-
-                  <p>Vice Chancellor Pending</p>
-                </div>
-                <div class="icon bg-white">
-                  <i class="ion ion-shuffle"></i>
-                </div>
-                <a href="" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
-              </div>
-            </div> --}}
-
-            <!-- ./col -->
-          </div>
-        <!-- /.row -->
-
-        <!-- Main row -->
-
-        <!-- /.row (main row) -->
-      </div><!-- /.container-fluid -->
-    </section>
-    <!-- /.content -->
+    </div><!-- /.container-fluid -->
+</section>
+<!-- /.content -->
 @endsection
